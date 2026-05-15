@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-m5bh7&#0des4g$r9(p(4x@5h4yy(436kq71_qukxqk2-3+h#x3
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["https://gestordeestoque-9891.onrender.com"]
 
 
 # Application definition
@@ -146,3 +146,6 @@ REST_FRAMEWORK = {
 # settings.py
 LOGIN_URL = 'login'
 LOGOUT_REDIRECT_URL = 'login'
+
+STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
