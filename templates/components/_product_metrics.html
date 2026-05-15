@@ -1,0 +1,30 @@
+<!-- Product Metrics Component -->
+<div class="product-metrics-section mb-4">
+  <h4>Métricas de Produtos</h4>
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card metric-card">
+        <div class="card-body">
+          <h5 class="card-title">Total de Produtos</h5>
+          <p class="card-text">{{ product_metrics.total_products|default:0 }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card metric-card">
+        <div class="card-body">
+          <h5 class="card-title">Produtos Ativos</h5>
+          <p class="card-text">{{ product_metrics.active_products|default:0 }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card metric-card">
+        <div class="card-body">
+          <h5 class="card-title">Valor Total em Estoque</h5>
+          <p class="card-text">R$ {{ product_metrics.total_value|default:0 }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

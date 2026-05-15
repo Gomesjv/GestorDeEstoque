@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    SGE - Home
+{% endblock %}
+
+{% block content %}
+  <div class="dashboard-header">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+      <div>
+        <h1 class="h3 mb-1">Dashboard</h1>
+        <p class="text-muted mb-0">Resumo dos indicadores de estoque, vendas e operações.</p>
+      </div>
+      
+    </div>
+  </div>
+
+  {% if perms.products.view_product and perms.inflows.view_inflow %}
+    {% include 'components/_product_metrics.html' %}
+  {% endif %}
+
+  {% if perms.outflows.view_outflow %}
+    {% include 'components/_sales_metrics.html' %}
+  {% endif %}
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  {% if perms.outflows.view_outflow %}
+    <div class="row g-4 mt-3">
+      <div class="col-lg-6">
+        <div class="chart-card p-4 h-100">
+          <h5 class="mb-4">Valor de vendas (Últimos 7 Dias)</h5>
+          <canvas id="dailySalesChart"></canvas>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="chart-card p-4 h-100">
+          <h5 class="mb-4">Quantidade de Vendas Diárias</h5>
+          <canvas id="dailySalesQuantityChart"></canvas>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        var dailySalesData = JSON.parse('{{ daily_sales_data|safe }}');
+        var dailySalesQuantityData = JSON.parse('{{ daily_sales_quantity_data|safe }}');
+
+        var ctxDailySales = document.getElementById('dailySalesChart').getContext('2d');
+        new Chart(ctxDailySales, {
+          type: 'line',
+          data: {
+            labels: dailySalesData.dates,
+            datasets: [{
+              label: 'Valor em vendas',
+              data: dailySalesData.values,
+              fill: false,
+              borderColor: '#3b82f6',
+              borderWidth: 3,
+              tension: 0.35,
+              pointRadius: 4,
+              pointBackgroundColor: '#3b82f6'
+            }]
+          },
+          options: {
+            responsive: true,
+            scales: {
+              y: { beginAtZero: true, grid: { color: 'rgba(148, 163, 184, 0.15)' } },
+              x: { grid: { color: 'rgba(148, 163, 184, 0.15)' } }
+            }
+          }
+        });
+
+        var ctxDailySalesQuantity = document.getElementById('dailySalesQuantityChart').getContext('2d');
+        new Chart(ctxDailySalesQuantity, {
+          type: 'bar',
+          data: {
+            labels: dailySalesQuantityData.dates,
+            datasets: [{
+              label: 'Quantidade de Vendas',
+              data: dailySalesQuantityData.values,
+              backgroundColor: '#ef4444',
+              borderColor: '#ef4444',
+              borderWidth: 1
+            }]
+          },
+          options: {
+            responsive: true,
+            scales: {
+              y: { beginAtZero: true, grid: { color: 'rgba(148, 163, 184, 0.15)' } },
+              x: { grid: { color: 'rgba(148, 163, 184, 0.15)' } }
+            }
+          }
+        });
+      });
+    </script>
+  {% endif %}
+
+  
+{% endblock %}

@@ -1,0 +1,30 @@
+<!-- Sales Metrics Component -->
+<div class="sales-metrics-section mb-4">
+  <h4>Métricas de Vendas</h4>
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card metric-card">
+        <div class="card-body">
+          <h5 class="card-title">Total de Vendas</h5>
+          <p class="card-text">{{ sales_metrics.total_sales|default:0 }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card metric-card">
+        <div class="card-body">
+          <h5 class="card-title">Receita Total</h5>
+          <p class="card-text">R$ {{ sales_metrics.total_revenue|default:0 }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card metric-card">
+        <div class="card-body">
+          <h5 class="card-title">Vendas Hoje</h5>
+          <p class="card-text">{{ sales_metrics.today_sales|default:0 }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
